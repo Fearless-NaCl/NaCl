@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FearlessNaCl的个人页面</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            background-image: url('https://pic.rmb.bdstatic.com/bjh/3f1910970cd/241214/d8616e558ef3ab1cca9cc7359c2b4da0.png');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .container:hover {
+            transform: scale(1.02);
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #4a4a4a;
+            margin-bottom: 5px;
+            font-size: 2.2em;
+        }
+        .greeting {
+            color: #66ccff;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .one-liner {
+            font-style: italic;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        p {
+            font-size: 1.1em;
+            margin: 10px 0;
+            color: #555;
+        }
+        .tags {
+            margin-top: 20px;
+        }
+        .tag {
+            display: inline-block;
+            background: #66ccff;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+        .tag:hover {
+            background: #3399cc;
+            cursor: pointer;
+        }
+        .visitor-count {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            color: #fff;
+            font-size: 0.9em;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .music-player {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+        }
+        .top-left-info {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            color: #fff;
+            font-size: 0.9em;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .top-right-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            color: #fff;
+            font-size: 0.9em;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+        .left-buttons-container {
+            position: fixed;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .left-buttons-container a {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease, transform 0.3s ease;
+            text-align: center;
+        }
+        .left-buttons-container a:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        /* Drawer styles */
+        .drawer-toggle {
+            position: fixed;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 15px 10px;
+            border: none;
+            border-top-left-radius: 5px;
+            border-bottom-left-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            box-shadow: -2px 0 5px rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease;
+            z-index: 1001;
+        }
+        .drawer-toggle:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -250px; /* Initially hidden */
+            width: 250px;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            transition: right 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            z-index: 1000;
+            padding-top: 60px;
+            text-align: left;
+        }
+        .drawer.open {
+            right: 0; /* Slide in */
+        }
+        .drawer h2 {
+            text-align: center;
+            color: #4a4a4a;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+        }
+        .drawer-content {
+            padding: 0 20px;
+        }
+        .drawer-content a {
+            display: block;
+            background: #f0f0f0;
+            color: #333;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .drawer-content a:hover {
+            background: #e0e0e0;
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body>
+    <div class="top-left-info" id="current-datetime"></div>
+    <div class="top-right-info" id="countdown"></div>
+
+    <div class="left-buttons-container">
+        <a href="https://note.ms/FearlessNaCl" class="message-button">留言板</a>
+        <a href="#" id="music-recommendation-button">今日推歌（测试中）</a>
+    </div>
+
+    <button class="drawer-toggle" id="drawer-toggle-button">|||</button>
+
+    <div class="drawer" id="right-drawer">
+        <div class="drawer-content">
+            <h2>常用导航</h2>
+            <a href="https://www.github.com" target="_blank">GitHub</a>
+            <a href="https://www.bilibili.com" target="_blank">Bilibili</a>
+            <a href="https://www.csdn.net" target="_blank">CSDN</a>
+            <a href="https://www.aminer.cn/" target="_blank">AMiner(清华AI学术检索)</a>
+			<a href="https://www.ghxi.com/" target="_blank">果核剥壳</a>
+            <a href="https://mcna3ez71rve.feishu.cn/drive/home/" target="_blank">飞书云文档</a>
+			<a href="https://panhunt.com/" target="_blank">盘搜</a>
+			<a href="http://qzbltushu.ysepan.com/?xzpd=1" target="_blank">金榜题名资料网</a>	
+        </div>
+    </div>
+
+    <div class="container">
+        <img src="https://ss2.bdstatic.com/70cFvXSh_Q1YnxGkpoWK1HF6hhy/it/u=1828510770,1053726798&fm=253&gp=0.jpg" alt="头像" class="avatar">
+        <h1>FearlessNaCl / 无畏的氯化钠</h1>
+        <div class="greeting" id="greeting-message"></div>
+        <div class="one-liner" id="one-liner-text"></div>
+        <p>目前就读于郑州大学(很不幸，还活着)</p>
+        <div class="tags">
+            <span class="tag" id="my-bili">我的B站</span>
+            <span class="tag" id="jinyiwei">锦依卫</span>
+            <span class="tag" id="bailanwang">摆烂王</span>
+			<span class="tag" id="bailanwang">可乐重度依赖患者</span>
+        </div>
+    </div>
+    <div class="visitor-count">
+        累计访问: <span id="busuanzi_value_page_pv">0</span> 人
+    </div>
+    <div class="music-player">
+        <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=2045247729&auto=0&height=66" allow="autoplay"></iframe>
+    </div>
+    <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <script>
+        // Set up the greeting message based on time of day
+        function setGreeting() {
+            const hour = new Date().getHours();
+            let greeting = '你好，欢迎访问！';
+            if (hour >= 5 && hour < 12) {
+                greeting = '早上好，欢迎访问！';
+            } else if (hour >= 12 && hour < 18) {
+                greeting = '下午好，欢迎访问！';
+            } else {
+                greeting = '晚上好，欢迎访问！';
+            }
+            document.getElementById('greeting-message').innerText = greeting;
+        }
+        setGreeting();
+        // Fetch and display a daily quote
+        function fetchOneLiner() {
+            fetch('https://v1.hitokoto.cn/?c=a&c=b&c=c&c=d')
+                .then(response => response.json())
+                .then(data => {
+                    const oneLinerText = document.getElementById('one-liner-text');
+                    oneLinerText.innerText = `“${data.hitokoto}” —— ${data.from}`;
+                })
+                .catch(error => {
+                    console.error('Error fetching one-liner:', error);
+                    document.getElementById('one-liner-text').innerText = '“知识就是力量。” —— 培根';
+                });
+        }
+        fetchOneLiner();
+        // Dynamic title based on page focus
+        const originalTitle = document.title;
+        window.addEventListener('blur', function() {
+            document.title = '我也不知道这个网页能用来干嘛';
+        });
+        window.addEventListener('focus', function() {
+            document.title = originalTitle;
+        });
+        // Display current date and time
+        function updateDateTime() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+            const timeStr = now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            document.getElementById('current-datetime').innerText = `${dateStr} ${timeStr}`;
+        }
+        setInterval(updateDateTime, 1000); // Update every second
+        updateDateTime(); // Initial call to display immediately
+        // Countdown to July 12th
+        function updateCountdown() {
+            const today = new Date();
+            const targetDate = new Date(today.getFullYear(), 6, 12); // July is month 6 (0-indexed)
+            if (today > targetDate) {
+                targetDate.setFullYear(today.getFullYear() + 1);
+            }
+            const timeDiff = targetDate.getTime() - today.getTime();
+            const daysLeft = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').innerText = `离7月12日还有 ${daysLeft} 天`;
+        }
+        setInterval(updateCountdown, 1000 * 60 * 60); // Update every hour
+        updateCountdown(); // Initial call to display immediately
+        // Link redirection
+        document.getElementById('my-bili').addEventListener('click', function() {
+            window.location.href = 'https://space.bilibili.com/310164630';
+        });
+        document.getElementById('jinyiwei').addEventListener('click', function() {
+            window.location.href = 'https://space.bilibili.com/36081646';
+        });
+
+        let clickCount = 0;
+        const messages = [
+            '这是第1次点击，但是什么也没有发生。',
+            '这是第2次点击，你在想这个作者做这个干什么，不过什么也没有发生。',
+            '这是第3次点击，也许是因为作者忘记做这个功能了？不过什么也没有发生。',
+            '这是第4次点击，你感觉到了作者深深的恶意，但你还是打算继续点击。(这是最后一次提示，接下来将自动下载原神)'
+        ];
+
+        document.getElementById('bailanwang').addEventListener('click', function() {
+            if (clickCount < messages.length) {
+                alert(messages[clickCount]);
+                clickCount++;
+            } else {
+                window.location.href = 'https://ys-api.mihoyo.com/event/download_porter/link/ys_cn/official/pc_backup317';
+            }
+        });
+
+        // Music recommendation button logic
+        document.getElementById('music-recommendation-button').addEventListener('click', function(event) {
+            event.preventDefault();
+            const songIDs = [
+                '2660859847', //冻梦
+                '2621707544', //逃！
+                '1404797306',//权御天下
+                '2613962838',//海边城
+                '2075674703',//所以我登上了天台
+                '2075674757',//好了现在可以哭了
+                '487587023',//华心彩
+                '2690337618',//直到最后一天
+                '2690339159',//Redline
+                '1395801530',//刀剑纷扰
+            ];
+            const randomIndex = Math.floor(Math.random() * songIDs.length);
+            const randomSongID = songIDs[randomIndex];
+            window.location.href = `https://music.163.com/#/song?id=${randomSongID}`;
+        });
+
+        // Drawer functionality
+        const drawerToggle = document.getElementById('drawer-toggle-button');
+        const rightDrawer = document.getElementById('right-drawer');
+
+        drawerToggle.addEventListener('click', () => {
+            rightDrawer.classList.toggle('open');
+        });
+    </script>
+</body>
+</html>
